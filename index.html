@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Para Alguém Especial</title>
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#fff7f9,#fdeef3,#fffaf5);
+overflow:hidden;
+}
+
+/* Fundo suave */
+body::before{
+content:"";
+position:absolute;
+inset:0;
+background:
+radial-gradient(circle at 20% 30%, rgba(255,255,255,.7) 0 40px, transparent 50px),
+radial-gradient(circle at 80% 20%, rgba(255,220,230,.5) 0 60px, transparent 70px),
+radial-gradient(circle at 60% 80%, rgba(255,240,220,.5) 0 50px, transparent 60px);
+filter:blur(30px);
+}
+
+/* Smartphone */
+.phone{
+width:390px;
+height:800px;
+border:10px solid #e6b7b2;
+border-radius:40px;
+background:rgba(255,255,255,.14);
+backdrop-filter:blur(18px);
+box-shadow:0 20px 50px rgba(0,0,0,.15);
+overflow:hidden;
+position:relative;
+}
+
+/* Header */
+.header{
+text-align:center;
+padding:20px;
+font-size:20px;
+font-weight:600;
+color:#5c4348;
+}
+
+/* Main */
+.main{
+padding:20px;
+height:650px;
+display:flex;
+flex-direction:column;
+}
+
+/* Message box */
+.message-box{
+background:rgba(255,255,255,.25);
+backdrop-filter:blur(12px);
+border-radius:20px;
+padding:20px;
+margin-bottom:20px;
+min-height:150px;
+}
+
+.message-box h3{
+margin-bottom:15px;
+color:#5c4348;
+}
+
+.words{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+}
+
+.word-chip{
+padding:10px 14px;
+background:rgba(255,255,255,.5);
+border-radius:20px;
+box-shadow:0 0 12px rgba(255,220,230,.4);
+animation:glow 1.5s infinite alternate;
+}
+
+@keyframes glow{
+from{transform:scale(1);}
+to{transform:scale(1.05);}
+}
+
+/* Cards */
+.cards{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:10px;
+}
+
+.card{
+background:#fffaf5;
+padding:14px;
+border-radius:18px;
+text-align:center;
+cursor:pointer;
+box-shadow:0 5px 10px rgba(0,0,0,.08);
+transition:.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+/* Progress */
+.footer{
+position:absolute;
+bottom:20px;
+left:20px;
+right:20px;
+}
+
+.progress-container{
+height:10px;
+background:#f6d9df;
+border-radius:10px;
+overflow:hidden;
+}
+
+.progress-bar{
+height:100%;
+width:27%;
+background:#d8a3a8;
+transition:.5s;
+}
+
+.progress-text{
+margin-top:8px;
+font-size:14px;
+color:#6a4e52;
+}
+
+.instruction{
+margin-top:10px;
+text-align:center;
+color:#7c6064;
+}
+
+/* Final bouquet screen */
+.final-screen{
+position:absolute;
+inset:0;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:rgba(255,248,250,.95);
+backdrop-filter:blur(10px);
+z-index:20;
+animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+.final-text{
+font-size:22px;
+color:#5c4348;
+margin-top:20px;
+font-weight:600;
+}
+
+/* Bouquet SVG animation */
+.bouquet{
+width:220px;
+height:300px;
+animation:growBouquet 2s ease forwards;
+transform:scale(.4);
+opacity:0;
+}
+
+@keyframes growBouquet{
+to{
+transform:scale(1);
+opacity:1;
+}
+}
+
+.flower{
+transform-origin:center bottom;
+animation:bloom 1.8s ease forwards;
+}
+
+@keyframes bloom{
+from{
+transform:scale(0);
+opacity:0;
+}
+to{
+transform:scale(1);
+opacity:1;
+}
+}
+
+/* Floating petals */
+.petal{
+position:absolute;
+font-size:18px;
+opacity:.6;
+animation:floatPetal linear infinite;
+}
+
+@keyframes floatPetal{
+from{
+transform:translateY(-30px) rotate(0deg);
+}
+to{
+transform:translateY(850px) rotate(360deg);
+}
+}
+</style>
+</head>
+<body>
+
+<div class="phone">
+
+<div class="header">
+Para Alguém Especial: Complete e Descubra...
+</div>
+
+<div class="main" id="gameScreen">
+
+<div class="message-box">
+<h3>O que você é ?</h3>
+<div class="words" id="words">
+<div class="word-chip">✨ Incrível</div>
+<div class="word-chip">✨ Inteligente</div>
+<div class="word-chip">✨ Especial</div>
+</div>
+</div>
+
+<div class="cards" id="cards">
+<div class="card">Forte</div>
+<div class="card">Linda</div>
+<div class="card">Corajosa</div>
+<div class="card">Única</div>
+<div class="card">Engraçada</div>
+<div class="card">Doce</div>
+<div class="card">Inspiradora</div>
+<div class="card">Radiante</div>
+</div>
+
+</div>
+
+<div class="footer">
+<div class="progress-container">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+<div class="progress-text" id="progressText">3/11</div>
+<div class="instruction">Toque para preencher!</div>
+</div>
+
+<!-- Tela final -->
+<div class="final-screen" id="finalScreen">
+
+<svg class="bouquet" viewBox="0 0 220 300">
+
+<!-- stems -->
+<line x1="110" y1="260" x2="70" y2="150" stroke="#6c9c6c" stroke-width="4"/>
+<line x1="110" y1="260" x2="110" y2="130" stroke="#6c9c6c" stroke-width="4"/>
+<line x1="110" y1="260" x2="150" y2="150" stroke="#6c9c6c" stroke-width="4"/>
+
+<!-- flowers -->
+<g class="flower">
+<circle cx="70" cy="140" r="20" fill="#f7c6d0"/>
+<circle cx="60" cy="130" r="12" fill="#ffd6df"/>
+<circle cx="80" cy="130" r="12" fill="#ffd6df"/>
+<circle cx="70" cy="120" r="12" fill="#ffe5eb"/>
+</g>
+
+<g class="flower">
+<circle cx="110" cy="120" r="22" fill="#f4a9b8"/>
+<circle cx="98" cy="110" r="12" fill="#ffdce5"/>
+<circle cx="122" cy="110" r="12" fill="#ffdce5"/>
+<circle cx="110" cy="98" r="12" fill="#fff0f5"/>
+</g>
+
+<g class="flower">
+<circle cx="150" cy="140" r="20" fill="#f9b8c6"/>
+<circle cx="140" cy="130" r="12" fill="#ffe2ea"/>
+<circle cx="160" cy="130" r="12" fill="#ffe2ea"/>
+<circle cx="150" cy="120" r="12" fill="#fff0f6"/>
+</g>
+
+<!-- wrapper -->
+<polygon points="85,260 135,260 120,295 100,295" fill="#e6b7b2"/>
+
+</svg>
+
+<div class="final-text">Para alguém especial 💖</div>
+</div>
+
+</div>
+
+<script>
+const cards = document.querySelectorAll(".card");
+const words = document.getElementById("words");
+const progressBar = document.getElementById("progressBar");
+const progressText = document.getElementById("progressText");
+const finalScreen = document.getElementById("finalScreen");
+
+let count = 3;
+const total = 11;
+
+cards.forEach(card=>{
+card.addEventListener("click",()=>{
+
+const chip = document.createElement("div");
+chip.className="word-chip";
+chip.innerHTML="✨ " + card.innerText;
+words.appendChild(chip);
+
+card.remove();
+
+count++;
+let percent=(count/total)*100;
+progressBar.style.width=percent+"%";
+progressText.innerText=count+"/"+total;
+
+if(count===11){
+setTimeout(()=>{
+document.getElementById("gameScreen").style.display="none";
+document.querySelector(".footer").style.display="none";
+finalScreen.style.display="flex";
+createPetals();
+},700);
+}
+
+});
+});
+
+/* pétalas */
+function createPetals(){
+for(let i=0;i<20;i++){
+let petal=document.createElement("div");
+petal.className="petal";
+petal.innerHTML="🌸";
+petal.style.left=Math.random()*100+"%";
+petal.style.animationDuration=(5+Math.random()*5)+"s";
+petal.style.fontSize=(12+Math.random()*18)+"px";
+document.body.appendChild(petal);
+}
+}
+</script>
+
+</body>
+</html>
